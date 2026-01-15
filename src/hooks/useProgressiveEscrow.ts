@@ -32,7 +32,7 @@ export const useJobRefresh = (callback: RefreshCallback) => {
 };
 
 export const useProgressiveEscrow = () => {
-  const { mutate: signAndExecute } = useSignAndExecuteTransaction();
+  const { mutateAsync: signAndExecuteAsync } = useSignAndExecuteTransaction();
   const suiClient = useSuiClient();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -164,22 +164,10 @@ export const useProgressiveEscrow = () => {
         ],
       });
 
-      return new Promise((resolve, reject) => {
-        signAndExecute(
-          { transaction: tx },
-          {
-            onSuccess: (result) => {
-              onTransactionSuccess();
-              resolve(result);
-              setIsLoading(false);
-            },
-            onError: (error) => {
-              reject(error);
-              setIsLoading(false);
-            },
-          }
-        );
-      });
+      const result = await signAndExecuteAsync({ transaction: tx });
+      onTransactionSuccess();
+      setIsLoading(false);
+      return result;
     } catch (error) {
       setIsLoading(false);
       throw error;
@@ -197,22 +185,10 @@ export const useProgressiveEscrow = () => {
         arguments: [tx.object(jobId)],
       });
 
-      return new Promise((resolve, reject) => {
-        signAndExecute(
-          { transaction: tx },
-          {
-            onSuccess: (result) => {
-              onTransactionSuccess();
-              resolve(result);
-              setIsLoading(false);
-            },
-            onError: (error) => {
-              reject(error);
-              setIsLoading(false);
-            },
-          }
-        );
-      });
+      const result = await signAndExecuteAsync({ transaction: tx });
+      onTransactionSuccess();
+      setIsLoading(false);
+      return result;
     } catch (error) {
       setIsLoading(false);
       throw error;
@@ -234,22 +210,10 @@ export const useProgressiveEscrow = () => {
         arguments: [tx.object(jobId), tx.pure.string(milestoneDescription)],
       });
 
-      return new Promise((resolve, reject) => {
-        signAndExecute(
-          { transaction: tx },
-          {
-            onSuccess: (result) => {
-              onTransactionSuccess();
-              resolve(result);
-              setIsLoading(false);
-            },
-            onError: (error) => {
-              reject(error);
-              setIsLoading(false);
-            },
-          }
-        );
-      });
+      const result = await signAndExecuteAsync({ transaction: tx });
+      onTransactionSuccess();
+      setIsLoading(false);
+      return result;
     } catch (error) {
       setIsLoading(false);
       throw error;
@@ -267,22 +231,10 @@ export const useProgressiveEscrow = () => {
         arguments: [tx.object(jobId)],
       });
 
-      return new Promise((resolve, reject) => {
-        signAndExecute(
-          { transaction: tx },
-          {
-            onSuccess: (result) => {
-              onTransactionSuccess();
-              resolve(result);
-              setIsLoading(false);
-            },
-            onError: (error) => {
-              reject(error);
-              setIsLoading(false);
-            },
-          }
-        );
-      });
+      const result = await signAndExecuteAsync({ transaction: tx });
+      onTransactionSuccess();
+      setIsLoading(false);
+      return result;
     } catch (error) {
       setIsLoading(false);
       throw error;
@@ -304,22 +256,10 @@ export const useProgressiveEscrow = () => {
         arguments: [tx.object(jobId), tx.pure.string(reason)],
       });
 
-      return new Promise((resolve, reject) => {
-        signAndExecute(
-          { transaction: tx },
-          {
-            onSuccess: (result) => {
-              onTransactionSuccess();
-              resolve(result);
-              setIsLoading(false);
-            },
-            onError: (error) => {
-              reject(error);
-              setIsLoading(false);
-            },
-          }
-        );
-      });
+      const result = await signAndExecuteAsync({ transaction: tx });
+      onTransactionSuccess();
+      setIsLoading(false);
+      return result;
     } catch (error) {
       setIsLoading(false);
       throw error;
@@ -337,22 +277,10 @@ export const useProgressiveEscrow = () => {
         arguments: [tx.object(jobId)],
       });
 
-      return new Promise((resolve, reject) => {
-        signAndExecute(
-          { transaction: tx },
-          {
-            onSuccess: (result) => {
-              onTransactionSuccess();
-              resolve(result);
-              setIsLoading(false);
-            },
-            onError: (error) => {
-              reject(error);
-              setIsLoading(false);
-            },
-          }
-        );
-      });
+      const result = await signAndExecuteAsync({ transaction: tx });
+      onTransactionSuccess();
+      setIsLoading(false);
+      return result;
     } catch (error) {
       setIsLoading(false);
       throw error;
@@ -370,22 +298,10 @@ export const useProgressiveEscrow = () => {
         arguments: [tx.object(jobId), tx.pure.bool(clientWins)],
       });
 
-      return new Promise((resolve, reject) => {
-        signAndExecute(
-          { transaction: tx },
-          {
-            onSuccess: (result) => {
-              onTransactionSuccess();
-              resolve(result);
-              setIsLoading(false);
-            },
-            onError: (error) => {
-              reject(error);
-              setIsLoading(false);
-            },
-          }
-        );
-      });
+      const result = await signAndExecuteAsync({ transaction: tx });
+      onTransactionSuccess();
+      setIsLoading(false);
+      return result;
     } catch (error) {
       setIsLoading(false);
       throw error;
@@ -403,22 +319,10 @@ export const useProgressiveEscrow = () => {
         arguments: [tx.object(jobId), tx.pure.string(reason || "")],
       });
 
-      return new Promise((resolve, reject) => {
-        signAndExecute(
-          { transaction: tx },
-          {
-            onSuccess: (result) => {
-              onTransactionSuccess();
-              resolve(result);
-              setIsLoading(false);
-            },
-            onError: (error) => {
-              reject(error);
-              setIsLoading(false);
-            },
-          }
-        );
-      });
+      const result = await signAndExecuteAsync({ transaction: tx });
+      onTransactionSuccess();
+      setIsLoading(false);
+      return result;
     } catch (error) {
       setIsLoading(false);
       throw error;
