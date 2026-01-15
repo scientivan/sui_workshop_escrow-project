@@ -77,7 +77,6 @@ export const useProgressiveEscrow = () => {
         const result = await apiCall();
         return result;
       } catch (error: any) {
-
         if (i === retries - 1 || !error.message?.includes("CORS")) {
           throw error;
         }
@@ -94,7 +93,7 @@ export const useProgressiveEscrow = () => {
     try {
       return String.fromCharCode(...vectorU8);
     } catch (error) {
-            return "";
+      return "";
     }
   };
 
@@ -106,7 +105,7 @@ export const useProgressiveEscrow = () => {
       }
       return {};
     } catch (error) {
-            return { description: vectorU8ToString(descriptionBytes) };
+      return { description: vectorU8ToString(descriptionBytes) };
     }
   };
 
@@ -122,8 +121,13 @@ export const useProgressiveEscrow = () => {
         throw new Error("Freelancer address is required");
       }
 
-      if (!jobData.freelancerAddress.startsWith("0x") || jobData.freelancerAddress.length !== 66) {
-        throw new Error("Invalid freelancer address format. Must be 66 characters starting with 0x");
+      if (
+        !jobData.freelancerAddress.startsWith("0x") ||
+        jobData.freelancerAddress.length !== 66
+      ) {
+        throw new Error(
+          "Invalid freelancer address format. Must be 66 characters starting with 0x"
+        );
       }
 
       if (jobData.payment <= 0) {
@@ -150,7 +154,6 @@ export const useProgressiveEscrow = () => {
         deadline: jobData.deadline,
       };
 
-
       tx.moveCall({
         target: `${CONTRACT_CONFIG.PACKAGE_ID}::${CONTRACT_CONFIG.MODULE_NAME}::${CONTRACT_CONFIG.FUNCTIONS.POST_JOB}`,
         arguments: [
@@ -161,18 +164,17 @@ export const useProgressiveEscrow = () => {
         ],
       });
 
-
       return new Promise((resolve, reject) => {
         signAndExecute(
           { transaction: tx },
           {
             onSuccess: (result) => {
-                            onTransactionSuccess();
+              onTransactionSuccess();
               resolve(result);
               setIsLoading(false);
             },
             onError: (error) => {
-                            reject(error);
+              reject(error);
               setIsLoading(false);
             },
           }
@@ -180,7 +182,7 @@ export const useProgressiveEscrow = () => {
       });
     } catch (error) {
       setIsLoading(false);
-            throw error;
+      throw error;
     }
   };
 
@@ -200,12 +202,12 @@ export const useProgressiveEscrow = () => {
           { transaction: tx },
           {
             onSuccess: (result) => {
-                            onTransactionSuccess();
+              onTransactionSuccess();
               resolve(result);
               setIsLoading(false);
             },
             onError: (error) => {
-                            reject(error);
+              reject(error);
               setIsLoading(false);
             },
           }
@@ -213,7 +215,7 @@ export const useProgressiveEscrow = () => {
       });
     } catch (error) {
       setIsLoading(false);
-            throw error;
+      throw error;
     }
   };
 
@@ -229,10 +231,7 @@ export const useProgressiveEscrow = () => {
 
       tx.moveCall({
         target: `${CONTRACT_CONFIG.PACKAGE_ID}::${CONTRACT_CONFIG.MODULE_NAME}::${CONTRACT_CONFIG.FUNCTIONS.SUBMIT_WORK}`,
-        arguments: [
-          tx.object(jobId),
-          tx.pure.string(milestoneDescription),
-        ],
+        arguments: [tx.object(jobId), tx.pure.string(milestoneDescription)],
       });
 
       return new Promise((resolve, reject) => {
@@ -240,12 +239,12 @@ export const useProgressiveEscrow = () => {
           { transaction: tx },
           {
             onSuccess: (result) => {
-                            onTransactionSuccess();
+              onTransactionSuccess();
               resolve(result);
               setIsLoading(false);
             },
             onError: (error) => {
-                            reject(error);
+              reject(error);
               setIsLoading(false);
             },
           }
@@ -253,7 +252,7 @@ export const useProgressiveEscrow = () => {
       });
     } catch (error) {
       setIsLoading(false);
-            throw error;
+      throw error;
     }
   };
 
@@ -273,12 +272,12 @@ export const useProgressiveEscrow = () => {
           { transaction: tx },
           {
             onSuccess: (result) => {
-                            onTransactionSuccess();
+              onTransactionSuccess();
               resolve(result);
               setIsLoading(false);
             },
             onError: (error) => {
-                            reject(error);
+              reject(error);
               setIsLoading(false);
             },
           }
@@ -286,7 +285,7 @@ export const useProgressiveEscrow = () => {
       });
     } catch (error) {
       setIsLoading(false);
-            throw error;
+      throw error;
     }
   };
 
@@ -302,10 +301,7 @@ export const useProgressiveEscrow = () => {
 
       tx.moveCall({
         target: `${CONTRACT_CONFIG.PACKAGE_ID}::${CONTRACT_CONFIG.MODULE_NAME}::${CONTRACT_CONFIG.FUNCTIONS.REJECT_MILESTONE}`,
-        arguments: [
-          tx.object(jobId),
-          tx.pure.string(reason),
-        ],
+        arguments: [tx.object(jobId), tx.pure.string(reason)],
       });
 
       return new Promise((resolve, reject) => {
@@ -313,12 +309,12 @@ export const useProgressiveEscrow = () => {
           { transaction: tx },
           {
             onSuccess: (result) => {
-                            onTransactionSuccess();
+              onTransactionSuccess();
               resolve(result);
               setIsLoading(false);
             },
             onError: (error) => {
-                            reject(error);
+              reject(error);
               setIsLoading(false);
             },
           }
@@ -326,7 +322,7 @@ export const useProgressiveEscrow = () => {
       });
     } catch (error) {
       setIsLoading(false);
-            throw error;
+      throw error;
     }
   };
 
@@ -346,12 +342,12 @@ export const useProgressiveEscrow = () => {
           { transaction: tx },
           {
             onSuccess: (result) => {
-                            onTransactionSuccess();
+              onTransactionSuccess();
               resolve(result);
               setIsLoading(false);
             },
             onError: (error) => {
-                            reject(error);
+              reject(error);
               setIsLoading(false);
             },
           }
@@ -359,7 +355,7 @@ export const useProgressiveEscrow = () => {
       });
     } catch (error) {
       setIsLoading(false);
-            throw error;
+      throw error;
     }
   };
 
@@ -371,10 +367,7 @@ export const useProgressiveEscrow = () => {
 
       tx.moveCall({
         target: `${CONTRACT_CONFIG.PACKAGE_ID}::${CONTRACT_CONFIG.MODULE_NAME}::${CONTRACT_CONFIG.FUNCTIONS.ARBITER_DECIDE}`,
-        arguments: [
-          tx.object(jobId),
-          tx.pure.bool(clientWins),
-        ],
+        arguments: [tx.object(jobId), tx.pure.bool(clientWins)],
       });
 
       return new Promise((resolve, reject) => {
@@ -382,12 +375,12 @@ export const useProgressiveEscrow = () => {
           { transaction: tx },
           {
             onSuccess: (result) => {
-                            onTransactionSuccess();
+              onTransactionSuccess();
               resolve(result);
               setIsLoading(false);
             },
             onError: (error) => {
-                            reject(error);
+              reject(error);
               setIsLoading(false);
             },
           }
@@ -395,7 +388,7 @@ export const useProgressiveEscrow = () => {
       });
     } catch (error) {
       setIsLoading(false);
-            throw error;
+      throw error;
     }
   };
 
@@ -407,10 +400,7 @@ export const useProgressiveEscrow = () => {
 
       tx.moveCall({
         target: `${CONTRACT_CONFIG.PACKAGE_ID}::${CONTRACT_CONFIG.MODULE_NAME}::${CONTRACT_CONFIG.FUNCTIONS.CANCEL_JOB}`,
-        arguments: [
-          tx.object(jobId),
-          tx.pure.string(reason || ""),
-        ],
+        arguments: [tx.object(jobId), tx.pure.string(reason || "")],
       });
 
       return new Promise((resolve, reject) => {
@@ -418,12 +408,12 @@ export const useProgressiveEscrow = () => {
           { transaction: tx },
           {
             onSuccess: (result) => {
-                            onTransactionSuccess();
+              onTransactionSuccess();
               resolve(result);
               setIsLoading(false);
             },
             onError: (error) => {
-                            reject(error);
+              reject(error);
               setIsLoading(false);
             },
           }
@@ -431,13 +421,12 @@ export const useProgressiveEscrow = () => {
       });
     } catch (error) {
       setIsLoading(false);
-            throw error;
+      throw error;
     }
   };
 
   const getJobDetails = async (jobId: string) => {
     try {
-
       const result = await suiClient.getObject({
         id: jobId,
         options: {
@@ -451,10 +440,12 @@ export const useProgressiveEscrow = () => {
         const fields = (result.data.content as any).fields;
 
         const jobMetadata = parseJobMetadata(fields.description);
-        const decodedRejectionReason = vectorU8ToString(fields.rejection_reason);
+        const decodedRejectionReason = vectorU8ToString(
+          fields.rejection_reason
+        );
 
-        const milestoneReports = (fields.milestone_reports || []).map((report: any) =>
-          vectorU8ToString(report)
+        const milestoneReports = (fields.milestone_reports || []).map(
+          (report: any) => vectorU8ToString(report)
         );
 
         const events = await suiClient.queryEvents({
@@ -488,7 +479,7 @@ export const useProgressiveEscrow = () => {
 
       return result.data;
     } catch (error) {
-            throw error;
+      throw error;
     }
   };
 
@@ -503,11 +494,11 @@ export const useProgressiveEscrow = () => {
           cache.data &&
           now - cache.timestamp < CACHE_DURATION
         ) {
-                    return cache.data;
+          return cache.data;
         }
 
         if (cache.isLoading) {
-                    while (cache.isLoading) {
+          while (cache.isLoading) {
             await new Promise((resolve) => setTimeout(resolve, 100));
           }
           return cache.data || [];
@@ -525,7 +516,6 @@ export const useProgressiveEscrow = () => {
               limit: 100,
             })
         );
-
 
         const jobs = [];
 
@@ -548,8 +538,7 @@ export const useProgressiveEscrow = () => {
                     })
                 );
                 jobObject = objectResponse.data;
-              } catch (objErr) {
-                              }
+              } catch (objErr) {}
             }
 
             let jobData: any = {
@@ -567,14 +556,15 @@ export const useProgressiveEscrow = () => {
 
               const jobMetadata = parseJobMetadata(fields.description);
 
-              const milestoneReports = (fields.milestone_reports || []).map((report: any) =>
-                vectorU8ToString(report)
+              const milestoneReports = (fields.milestone_reports || []).map(
+                (report: any) => vectorU8ToString(report)
               );
 
               jobData = {
                 ...jobData,
                 title: jobMetadata.title || "Untitled Job",
-                description: jobMetadata.description || "No description available",
+                description:
+                  jobMetadata.description || "No description available",
                 requirements: jobMetadata.requirements || "",
                 deadline: jobMetadata.deadline || "",
                 status: fields.status,
@@ -592,10 +582,8 @@ export const useProgressiveEscrow = () => {
             }
 
             jobs.push(jobData);
-          } catch (err) {
-                      }
+          } catch (err) {}
         }
-
 
         jobsCache.current.data = jobs;
         jobsCache.current.timestamp = now;
@@ -604,7 +592,7 @@ export const useProgressiveEscrow = () => {
         return jobs;
       } catch (error) {
         jobsCache.current.isLoading = false;
-                throw error;
+        throw error;
       }
     },
     [suiClient]
@@ -617,11 +605,11 @@ export const useProgressiveEscrow = () => {
         const cache = userActivityCache.current[userAddress];
 
         if (!forceRefresh && cache && now - cache.timestamp < CACHE_DURATION) {
-                    return cache.data;
+          return cache.data;
         }
 
         if (cache?.isLoading) {
-                    while (cache.isLoading) {
+          while (cache.isLoading) {
             await new Promise((resolve) => setTimeout(resolve, 100));
           }
           return cache.data || {};
@@ -639,8 +627,12 @@ export const useProgressiveEscrow = () => {
 
         const allJobs = await getAllJobs(forceRefresh);
 
-        const jobsAsClient = allJobs.filter((job: any) => job.client === userAddress);
-        const jobsAsFreelancer = allJobs.filter((job: any) => job.freelancer === userAddress);
+        const jobsAsClient = allJobs.filter(
+          (job: any) => job.client === userAddress
+        );
+        const jobsAsFreelancer = allJobs.filter(
+          (job: any) => job.freelancer === userAddress
+        );
 
         const milestoneEvents = await suiClient.queryEvents({
           query: {
@@ -683,7 +675,7 @@ export const useProgressiveEscrow = () => {
         if (userActivityCache.current[userAddress]) {
           userActivityCache.current[userAddress].isLoading = false;
         }
-                throw error;
+        throw error;
       }
     },
     [suiClient, getAllJobs]
